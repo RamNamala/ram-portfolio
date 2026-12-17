@@ -16,7 +16,8 @@
     "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
     "db:push": "supabase db push --remote",
     "db:check": "node --env-file-if-exists=.env.local scripts/db-check.ts",
-    "resume": "tectonic -X compile resume/ram-kishore-namala-ai-engineer.tex --outdir public/resume"
+    "resume": "tectonic -X compile resume/ram-kishore-namala-ai-engineer.tex --outdir public/resume",
+    "admin:set": "node --env-file=.env.local scripts/set-admin.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
