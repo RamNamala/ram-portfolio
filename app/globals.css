@@ -192,3 +192,72 @@
     @apply font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase;
   }
 }
+
+/* ---------------------------------------------------------------- */
+/* Motion helpers (Phase 6). Only transform and opacity animate.     */
+/* ---------------------------------------------------------------- */
+@layer components {
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  /* Tilt card: JS writes --rx/--ry/--mx/--my; inert without [data-tilt]. */
+  .tilt-card {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+  }
+  .tilt-card[data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--signal) 14%, transparent),
+      transparent 60%
+    );
+  }
+  .tilt-card[data-tilt]:hover::after {
+    opacity: 1;
+  }
+
+  /* Timeline node: dim until its role is reached, then amber with a halo. */
+  .timeline-node {
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+  .timeline-node::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--signal) 30%, transparent);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.4s,
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .timeline-node[data-lit] {
+    background-color: var(--signal);
+    border-color: var(--signal);
+  }
+  .timeline-node[data-lit]::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Blinking caret after the token stream finishes */
+  .animate-caret {
+    animation: caret 1.05s steps(1) infinite;
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+}

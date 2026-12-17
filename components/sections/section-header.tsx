@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { MaskText, Reveal } from "@/components/motion/reveal";
 
 type Props = {
   id: string;
@@ -27,9 +28,13 @@ export function SectionHeader({ id, index, label, title, intro, className, quiet
           quiet ? "text-h3" : "text-h2",
         )}
       >
-        {title}
+        <MaskText>{title}</MaskText>
       </h2>
-      {intro ? <p className="mt-4 text-pretty text-muted-foreground">{intro}</p> : null}
+      {intro ? (
+        <Reveal>
+          <p className="mt-4 text-pretty text-muted-foreground">{intro}</p>
+        </Reveal>
+      ) : null}
     </header>
   );
 }

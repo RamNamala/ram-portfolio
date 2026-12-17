@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, IBM_Plex_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteNav } from "@/components/site/site-nav";
 import { SiteFooter } from "@/components/site/site-footer";
 import { profile } from "@/content/profile";
@@ -45,17 +46,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="grain flex min-h-dvh flex-col">
         <ThemeProvider>
-          <a
-            href="#main"
-            className="sr-only z-[100] rounded-md bg-signal px-4 py-2 font-medium text-signal-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-          >
-            Skip to content
-          </a>
-          <SiteNav />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
+          <MotionProvider>
+            <a
+              href="#main"
+              className="sr-only z-[100] rounded-md bg-signal px-4 py-2 font-medium text-signal-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+            >
+              Skip to content
+            </a>
+            <SiteNav />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

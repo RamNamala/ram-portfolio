@@ -3,6 +3,7 @@ import { profile } from "@/content/profile";
 import { GitHubIcon, LinkedInIcon } from "@/components/site/brand-icons";
 import { ContactForm } from "./contact-form";
 import { SectionHeader, SectionShell } from "./section-header";
+import { Reveal } from "@/components/motion/reveal";
 
 export function Contact() {
   return (
@@ -54,9 +55,9 @@ export function Contact() {
             </li>
           </ul>
         </div>
-        <div className="relative">
+        <Reveal className="relative">
           <ContactForm />
-        </div>
+        </Reveal>
       </div>
     </SectionShell>
   );

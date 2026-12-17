@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 import { GitHubIcon, LinkedInIcon } from "@/components/site/brand-icons";
+import { Magnetic } from "@/components/motion/magnetic";
+import { TokenStream } from "@/components/motion/token-stream";
 
 /**
  * Hero: fully server-rendered (it is the LCP). The 3D point cloud is added
@@ -22,28 +24,32 @@ export function Hero() {
           {profile.name}
         </h1>
         <p className="mt-6 max-w-2xl font-mono text-sm tracking-wide text-signal sm:text-base">
-          {profile.headline}
+          <TokenStream text={profile.headline} />
         </p>
         <p className="mt-4 max-w-2xl text-lg text-pretty text-muted-foreground sm:text-xl">
           {profile.valueStatement}
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href={profile.resume.href}
-            download
-            className="inline-flex h-11 items-center gap-2 rounded-md bg-signal px-5 text-sm font-medium text-signal-ink transition-[filter] hover:brightness-110"
-          >
-            <Download className="size-4" aria-hidden />
-            {profile.resume.label}
-          </a>
-          <Link
-            href="/#contact"
-            className="inline-flex h-11 items-center gap-2 rounded-md border border-line-strong px-5 text-sm font-medium transition-colors hover:border-signal hover:text-signal"
-          >
-            <Mail className="size-4" aria-hidden />
-            Get in touch
-          </Link>
+          <Magnetic>
+            <a
+              href={profile.resume.href}
+              download
+              className="inline-flex h-11 items-center gap-2 rounded-md bg-signal px-5 text-sm font-medium text-signal-ink transition-[filter] hover:brightness-110"
+            >
+              <Download className="size-4" aria-hidden />
+              {profile.resume.label}
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <Link
+              href="/#contact"
+              className="inline-flex h-11 items-center gap-2 rounded-md border border-line-strong px-5 text-sm font-medium transition-colors hover:border-signal hover:text-signal"
+            >
+              <Mail className="size-4" aria-hidden />
+              Get in touch
+            </Link>
+          </Magnetic>
           <div className="flex items-center gap-1 pl-1">
             <a
               href={profile.links.github}

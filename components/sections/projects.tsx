@@ -7,6 +7,8 @@ import type { Project } from "@/lib/schemas";
 import { GitHubIcon } from "@/components/site/brand-icons";
 import { SectionHeader, SectionShell } from "./section-header";
 import { TagList } from "./tag-list";
+import { Stagger, StaggerItem } from "@/components/motion/reveal";
+import { Tilt } from "@/components/motion/tilt";
 
 /** Featured projects (from Supabase via the cached data layer, snapshot fallback). */
 export async function Projects() {
@@ -23,13 +25,20 @@ export async function Projects() {
       {projects.length === 0 ? (
         <p className="mt-10 text-muted-foreground">Projects are on their way.</p>
       ) : (
-        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Stagger
+          as="ul"
+          stagger={0.08}
+          amount={0.15}
+          className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+        >
           {projects.map((p) => (
-            <li key={p.id} className="flex">
-              <ProjectCard project={p} />
-            </li>
+            <StaggerItem as="li" effect="pop" key={p.id} className="flex">
+              <Tilt className="relative flex w-full rounded-xl">
+                <ProjectCard project={p} />
+              </Tilt>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       )}
       <Link
         href="/projects"

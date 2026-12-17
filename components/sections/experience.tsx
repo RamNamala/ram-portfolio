@@ -3,6 +3,8 @@ import { experience } from "@/content/experience";
 import type { Role } from "@/lib/schemas";
 import { SectionHeader, SectionShell } from "./section-header";
 import { TagList } from "./tag-list";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { Timeline, TimelineNode } from "@/components/motion/timeline";
 
 /**
  * Professional experience: the main section. Each role shows a summary,
@@ -19,13 +21,18 @@ export function Experience() {
         title="Professional experience"
         intro="Production AI work across healthcare, enterprise content and the public sector, newest first."
       />
-      <ol className="mt-14 space-y-6">
-        {experience.map((role, i) => (
-          <li key={role.id}>
-            <RoleCard role={role} index={i} />
-          </li>
-        ))}
-      </ol>
+      <Timeline>
+        <ol className="mt-14 space-y-6">
+          {experience.map((role, i) => (
+            <li key={role.id} className="relative pl-8 sm:pl-12">
+              <TimelineNode />
+              <Reveal>
+                <RoleCard role={role} index={i} />
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </Timeline>
     </SectionShell>
   );
 }
@@ -59,16 +66,20 @@ function RoleCard({ role, index }: { role: Role; index: number }) {
 
       <p className="mt-5 max-w-3xl text-pretty text-muted-foreground">{role.summary}</p>
 
-      <ul className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+      <Stagger
+        as="ul"
+        delay={0.15}
+        className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2"
+      >
         {role.highlights.map((h) => (
-          <li key={h.metric} className="bg-background p-5 sm:odd:last:col-span-2">
+          <StaggerItem as="li" key={h.metric} className="bg-background p-5 sm:odd:last:col-span-2">
             <p className="font-mono text-xl font-medium text-signal tabular-nums">{h.metric}</p>
             <p className="mt-2 text-sm leading-relaxed text-pretty text-muted-foreground">
               {h.text}
             </p>
-          </li>
+          </StaggerItem>
         ))}
-      </ul>
+      </Stagger>
 
       <TagList tags={role.tech} label={`${role.company} tech stack`} className="mt-6" />
 
