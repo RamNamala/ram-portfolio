@@ -2,10 +2,12 @@
 
 import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { z } from "zod";
 import { getServerSecrets } from "@/lib/env";
 import { contactInputSchema } from "@/lib/schemas";
 import { createServiceClient } from "@/lib/supabase/service";
+import { notifyContact } from "@/lib/notify";
 
 export type ContactField = "name" | "email" | "message";
 
@@ -107,6 +109,8 @@ export async function submitContact(_prev: ContactState, form: FormData): Promis
     };
   }
 
-  // Email notification (Resend) is wired up in Phase 10.
+  // Email Ram after the response is sent, so the visitor never waits on it.
+  const notice = { ...parsed.data };
+  after(() => notifyContact(notice));
   return { status: "ok", message: "Thanks, your message was sent. I'll reply by email." };
 }

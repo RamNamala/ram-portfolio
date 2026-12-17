@@ -26,8 +26,33 @@ export const metadata: Metadata = {
     default: `${profile.name} — AI Engineer`,
     template: `%s · ${profile.name}`,
   },
-  description: profile.headline,
-  authors: [{ name: profile.name }],
+  description: profile.valueStatement,
+  applicationName: `${profile.name} — portfolio`,
+  authors: [{ name: profile.name, url: profile.siteUrl }],
+  creator: profile.name,
+  keywords: [
+    "AI Engineer",
+    "Agentic AI Engineer",
+    "Forward Deployed AI Engineer",
+    "LLM platform",
+    "RAG",
+    "LangGraph",
+    "MCP",
+    profile.name,
+  ],
+  openGraph: {
+    type: "website",
+    siteName: profile.name,
+    title: `${profile.name} — AI Engineer`,
+    description: profile.valueStatement,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} — AI Engineer`,
+    description: profile.valueStatement,
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

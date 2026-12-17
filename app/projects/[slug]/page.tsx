@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/site/json-ld";
+import { projectJsonLd } from "@/lib/structured-data";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Award, ExternalLink, GitBranch, Star, Users } from "lucide-react";
@@ -26,7 +28,13 @@ export async function generateMetadata({
     title: p.title,
     description: p.summary,
     alternates: { canonical: `/projects/${p.slug}` },
-    openGraph: { title: p.title, description: p.summary, type: "article" },
+    openGraph: {
+      title: p.title,
+      description: p.summary,
+      type: "article",
+      url: `/projects/${p.slug}`,
+    },
+    twitter: { card: "summary_large_image", title: p.title, description: p.summary },
   };
 }
 
@@ -51,6 +59,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <article className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+      <JsonLd data={projectJsonLd(p)} />
       <Link
         href="/projects"
         className="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-muted-foreground uppercase transition-colors hover:text-signal"
