@@ -38,7 +38,7 @@ This is the personal portfolio that markets Ram for **AI Engineer / Agentic AI E
 ## Stack
 - **Framework:** Next.js 16.5 (App Router, **Cache Components on**), React 19, TypeScript strict, pnpm.
 - **Styling:** Tailwind CSS v4 with tokens in `app/globals.css` (`@theme inline`), shadcn/ui (base-ui flavor, `components/ui/`).
-- **Animation and 3D:** Motion (`motion/react`), GSAP + ScrollTrigger + `@gsap/react`, Lenis (driven by GSAP's ticker), R3F + drei + `maath` (hero 3D, lazy, client-only).
+- **Animation and 3D:** Motion (`motion/react`), GSAP + ScrollTrigger + `@gsap/react`, Lenis (driven by GSAP's ticker), plain `three` (named imports) + `maath` for the hero 3D, lazy and client-only. R3F/drei were dropped in Phase 7 to keep the 3D chunk under 180 KB gzipped (it is ~130 KB).
 - **Data and forms:** Zod v4 (`lib/schemas.ts`), next-themes (dark by default).
 - **Back end:** Supabase (`@supabase/ssr`, migrations in `supabase/migrations/`), Resend, `sharp` (admin image conversion).
 - **Tooling:** Playwright, ESLint, Prettier.
@@ -56,7 +56,7 @@ components/ui/      shadcn primitives (generated; keep edits minimal)
 components/site/    nav, footer, theme toggle, shared site chrome
 components/sections/ home sections (hero, impact, experience, projects, skills, certs, background, contact)
 components/motion/  motion helpers built on lib/motion.ts
-components/three/   R3F hero scene + 2D fallback (client-only, lazy)
+components/three/   three.js hero scene + 2D canvas fallback (client-only, lazy)
 content/            typed content files + snapshot/projects.json
 lib/                schemas.ts, motion.ts, data layer (projects.ts), supabase clients, utils
 scripts/            privacy-scan.mjs, snapshot, seed

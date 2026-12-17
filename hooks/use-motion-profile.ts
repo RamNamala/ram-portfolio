@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 
 export type MotionProfile = {
+  /** false on the server and the first client render, true once measured */
+  ready: boolean;
   /** prefers-reduced-motion: reduce */
   reduced: boolean;
   /** precise pointer with hover (mouse/trackpad) */
@@ -34,13 +36,20 @@ function detectLowPower(): boolean {
 }
 
 /** Server and first client render: assume the calm profile, upgrade after mount. */
-const SERVER: MotionProfile = { reduced: true, finePointer: false, desktop: false, lowPower: true };
+const SERVER: MotionProfile = {
+  ready: false,
+  reduced: true,
+  finePointer: false,
+  desktop: false,
+  lowPower: true,
+};
 
 let cached: MotionProfile | null = null;
 let cachedKey = "";
 
 function read(): MotionProfile {
   const next: MotionProfile = {
+    ready: true,
     reduced: matchMedia(QUERIES.reduced).matches,
     finePointer: matchMedia(QUERIES.finePointer).matches,
     desktop: matchMedia(QUERIES.desktop).matches,

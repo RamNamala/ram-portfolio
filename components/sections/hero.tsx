@@ -4,6 +4,7 @@ import { profile } from "@/content/profile";
 import { GitHubIcon, LinkedInIcon } from "@/components/site/brand-icons";
 import { Magnetic } from "@/components/motion/magnetic";
 import { TokenStream } from "@/components/motion/token-stream";
+import { HeroVisual } from "@/components/three/hero-visual";
 
 /**
  * Hero: fully server-rendered (it is the LCP). The 3D point cloud is added
@@ -11,8 +12,12 @@ import { TokenStream } from "@/components/motion/token-stream";
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="bg-grid relative border-b border-line">
-      <div className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-6xl flex-col justify-center px-5 py-24 sm:px-8">
+    <section
+      aria-labelledby="hero-title"
+      className="bg-grid relative overflow-hidden border-b border-line"
+    >
+      <HeroVisual />
+      <div className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-6xl flex-col justify-center px-5 py-24 sm:px-8">
         <p className="readout">
           SYS.ONLINE<span aria-hidden>{" // "}</span>
           {profile.location}
