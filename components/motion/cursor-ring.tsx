@@ -69,6 +69,7 @@ export function CursorRing() {
     <>
       <div
         ref={ring}
+        data-cursor-ring
         aria-hidden
         className="pointer-events-none fixed top-0 left-0 z-[100] size-7 rounded-full border border-signal/60 opacity-0 transition-opacity duration-200 will-change-transform"
       />

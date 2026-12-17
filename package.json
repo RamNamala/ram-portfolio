@@ -17,11 +17,11 @@
     "db:push": "supabase db push --remote",
     "db:check": "node --env-file-if-exists=.env.local scripts/db-check.ts",
     "resume": "tectonic -X compile resume/ram-kishore-namala-ai-engineer.tex --outdir public/resume",
-    "admin:set": "node --env-file=.env.local scripts/set-admin.mjs"
+    "admin:set": "node --env-file=.env.local scripts/set-admin.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@gsap/react": "^2.1.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "class-variance-authority": "^0.7.1",
@@ -46,6 +46,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

@@ -73,7 +73,9 @@ async function projectGate(req: NextRequest, slug: string) {
   // let the page render (never-down beats a perfect status code).
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return NextResponse.next();
+  // No Supabase configured: the snapshot is the only data source, so a slug
+  // missing from it really doesn't exist.
+  if (!url || !key) return notFound();
   try {
     const r = await fetch(
       `${url}/rest/v1/projects?select=slug&published=eq.true&slug=eq.${encodeURIComponent(slug)}&limit=1`,

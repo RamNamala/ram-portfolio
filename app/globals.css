@@ -261,3 +261,25 @@
     }
   }
 }
+
+/* Above-the-fold reveals: pure CSS, so they play at first paint instead of
+   waiting for JavaScript (keeps LCP early). Off under reduced motion. */
+@keyframes mask-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mask-in > span {
+    animation: mask-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise-in {
+    animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+}

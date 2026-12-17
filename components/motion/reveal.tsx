@@ -117,3 +117,12 @@ export function MaskText({ children, className }: Common) {
     </motion.span>
   );
 }
+
+/** Above-the-fold version of MaskText: pure CSS, plays at first paint (no hydration wait). */
+export function MaskIn({ children, className }: Common) {
+  return (
+    <span className={`mask-in block overflow-hidden pb-[0.08em] ${className ?? ""}`}>
+      <span className="block">{children}</span>
+    </span>
+  );
+}

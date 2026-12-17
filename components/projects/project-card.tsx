@@ -10,9 +10,12 @@ import { TagList } from "@/components/sections/tag-list";
 export function ProjectCard({
   project: p,
   headingLevel = "h3",
+  eager = false,
 }: {
   project: Project;
   headingLevel?: "h2" | "h3";
+  /** Above the fold: load the cover immediately instead of lazily. */
+  eager?: boolean;
 }) {
   const cover = projectImageUrl(p.cover_path);
   const href = `/projects/${p.slug}`;
@@ -27,6 +30,8 @@ export function ProjectCard({
             fill
             sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
             className="object-cover"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : "auto"}
             unoptimized={cover.endsWith(".svg")}
           />
         </div>

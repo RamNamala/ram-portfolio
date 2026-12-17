@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Download, ExternalLink } from "lucide-react";
 import { profile } from "@/content/profile";
-import { MaskText } from "@/components/motion/reveal";
+import { MaskIn } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -21,7 +21,7 @@ export default function ResumePage() {
             <span className="text-signal">PDF</span>
           </p>
           <h1 className="mt-3 text-h1 font-semibold tracking-[-0.03em]">
-            <MaskText>Resume</MaskText>
+            <MaskIn>Resume</MaskIn>
           </h1>
           <p className="mt-3 text-muted-foreground">
             {profile.name}, AI Engineer · {profile.location}

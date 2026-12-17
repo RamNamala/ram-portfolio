@@ -10,7 +10,7 @@ import { projectImageUrl } from "@/lib/images";
 import { GitHubIcon } from "@/components/site/brand-icons";
 import { TagList } from "@/components/sections/tag-list";
 import { Markdown } from "@/components/projects/markdown";
-import { MaskText, Reveal } from "@/components/motion/reveal";
+import { MaskIn, Reveal } from "@/components/motion/reveal";
 
 /** Prerender every published project; new ones render on first request. */
 export async function generateStaticParams() {
@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <span className="text-signal">{STATUS_LABEL[p.status]}</span>
           </p>
           <h1 className="mt-4 text-h1 leading-[1.02] font-semibold tracking-[-0.03em] text-balance">
-            <MaskText>{p.title}</MaskText>
+            <MaskIn>{p.title}</MaskIn>
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">{p.summary}</p>
           {p.award ? (
@@ -87,78 +87,70 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           ) : null}
         </div>
 
-        <Reveal>
-          <aside
-            aria-label="Project facts"
-            className="rounded-xl border border-line bg-raised/60 p-6 text-sm"
-          >
-            {p.metrics.length > 0 ? (
-              <dl className="space-y-4">
-                {p.metrics.map((m) => (
-                  <div key={m.label} className="flex flex-col-reverse">
-                    <dt className="text-muted-foreground">{m.label}</dt>
-                    <dd className="font-mono text-2xl text-signal tabular-nums">{m.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            {p.role || p.team_size ? (
-              <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 text-muted-foreground">
-                <Users className="size-4 shrink-0" aria-hidden />
-                {[p.role, p.team_size ? `team of ${p.team_size}` : null]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            ) : null}
-            <TagList
-              tags={p.tags}
-              label="Technologies"
-              className="mt-5 border-t border-line pt-4"
-            />
-            {p.repo_url || p.demo_url ? (
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
-                {p.repo_url ? (
-                  <a
-                    href={p.repo_url}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 font-mono text-xs tracking-wider uppercase transition-colors hover:border-signal hover:text-signal"
-                  >
-                    <GitHubIcon className="size-4" />
-                    Source code
-                  </a>
-                ) : null}
-                {p.demo_url ? (
-                  <a
-                    href={p.demo_url}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 font-mono text-xs tracking-wider uppercase transition-colors hover:border-signal hover:text-signal"
-                  >
-                    <ExternalLink className="size-4" aria-hidden />
-                    Live demo
-                  </a>
-                ) : null}
-              </div>
-            ) : null}
-            {stats && (stats.stars > 0 || stats.language) ? (
-              <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
-                {stats.stars > 0 ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <Star className="size-3.5" aria-hidden />
-                    {stats.stars} {stats.stars === 1 ? "star" : "stars"}
-                  </span>
-                ) : null}
-                {stats.language ? (
-                  <span className="inline-flex items-center gap-1.5">
-                    <GitBranch className="size-3.5" aria-hidden />
-                    {stats.language}
-                  </span>
-                ) : null}
-              </p>
-            ) : null}
-          </aside>
-        </Reveal>
+        <aside
+          aria-label="Project facts"
+          className="rise-in rounded-xl border border-line bg-raised/60 p-6 text-sm"
+        >
+          {p.metrics.length > 0 ? (
+            <dl className="space-y-4">
+              {p.metrics.map((m) => (
+                <div key={m.label} className="flex flex-col-reverse">
+                  <dt className="text-muted-foreground">{m.label}</dt>
+                  <dd className="font-mono text-2xl text-signal tabular-nums">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          {p.role || p.team_size ? (
+            <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 text-muted-foreground">
+              <Users className="size-4 shrink-0" aria-hidden />
+              {[p.role, p.team_size ? `team of ${p.team_size}` : null].filter(Boolean).join(" · ")}
+            </p>
+          ) : null}
+          <TagList tags={p.tags} label="Technologies" className="mt-5 border-t border-line pt-4" />
+          {p.repo_url || p.demo_url ? (
+            <div className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
+              {p.repo_url ? (
+                <a
+                  href={p.repo_url}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 font-mono text-xs tracking-wider uppercase transition-colors hover:border-signal hover:text-signal"
+                >
+                  <GitHubIcon className="size-4" />
+                  Source code
+                </a>
+              ) : null}
+              {p.demo_url ? (
+                <a
+                  href={p.demo_url}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 rounded-md border border-line-strong px-3 py-2 font-mono text-xs tracking-wider uppercase transition-colors hover:border-signal hover:text-signal"
+                >
+                  <ExternalLink className="size-4" aria-hidden />
+                  Live demo
+                </a>
+              ) : null}
+            </div>
+          ) : null}
+          {stats && (stats.stars > 0 || stats.language) ? (
+            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
+              {stats.stars > 0 ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <Star className="size-3.5" aria-hidden />
+                  {stats.stars} {stats.stars === 1 ? "star" : "stars"}
+                </span>
+              ) : null}
+              {stats.language ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <GitBranch className="size-3.5" aria-hidden />
+                  {stats.language}
+                </span>
+              ) : null}
+            </p>
+          ) : null}
+        </aside>
       </header>
 
       {cover && !coverInBody ? (

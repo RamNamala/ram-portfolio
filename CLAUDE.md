@@ -38,7 +38,7 @@ This is the personal portfolio that markets Ram for **AI Engineer / Agentic AI E
 ## Stack
 - **Framework:** Next.js 16.5 (App Router, **Cache Components on**), React 19, TypeScript strict, pnpm.
 - **Styling:** Tailwind CSS v4 with tokens in `app/globals.css` (`@theme inline`), shadcn/ui (base-ui flavor, `components/ui/`).
-- **Animation and 3D:** Motion (`motion/react`), GSAP + ScrollTrigger + `@gsap/react`, Lenis (driven by GSAP's ticker), plain `three` (named imports) + `maath` for the hero 3D, lazy and client-only. R3F/drei were dropped in Phase 7 to keep the 3D chunk under 180 KB gzipped (it is ~130 KB).
+- **Animation and 3D:** Motion (`motion/react`), GSAP + ScrollTrigger, Lenis (driven by GSAP's ticker; both lazy-loaded after first paint via `lib/scroll-stack.ts`), plain `three` (named imports) + `maath` for the hero 3D, lazy and client-only. R3F/drei were dropped in Phase 7 to keep the 3D chunk under 180 KB gzipped (it is ~130 KB).
 - **Data and forms:** Zod v4 (`lib/schemas.ts`), next-themes (dark by default).
 - **Back end:** Supabase (`@supabase/ssr`, migrations in `supabase/migrations/`), Resend, `sharp` (admin image conversion).
 - **Tooling:** Playwright, ESLint, Prettier.
@@ -84,7 +84,8 @@ Keep components small and typed: **no `any`**. All data is parsed with the Zod s
 
 ## Motion system (`lib/motion.ts`; specs in `docs/design-brief.md`)
 - Lenis runs on GSAP's ticker, and `ScrollTrigger.update` runs on every Lenis scroll.
-- Use `useGSAP` for all GSAP code.
+- GSAP and Lenis load on idle through `loadScrollStack()` (`lib/scroll-stack.ts`); wrap GSAP work in `gsap.context(...)` and `revert()` it on unmount. `@gsap/react` was dropped in Phase 11 to keep GSAP off the critical path.
+- Above-the-fold reveals use the CSS-only `MaskIn` / `.rise-in` (no hydration wait); JS reveals (`Reveal`, `MaskText`) are for content below the fold.
 - One perf/motion profile hook feeds `MotionConfig`.
 - **Guardrails:**
   - Under `prefers-reduced-motion`: no Lenis, 3D motion, parallax, preloader, tilt or custom cursor. Simple fades only.
