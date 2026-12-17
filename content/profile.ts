@@ -20,7 +20,10 @@ export const profile: Profile = profileSchema.parse({
     href: "/resume/ram-kishore-namala-ai-engineer.pdf",
     label: "Download resume",
   },
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Trimmed of stray trailing dots/slashes so a pasted value can't break links.
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000")
+    .trim()
+    .replace(/[./]+$/, ""),
   // Professional metrics only, exactly as the resumes state them.
   impact: [
     { value: 45, suffix: "K+", label: "daily requests served", source: "aetna" },

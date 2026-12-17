@@ -102,5 +102,12 @@ Keep components small and typed: **no `any`**. All data is parsed with the Zod s
   - check the dev server
   - commit with a clear message
   - stop and summarize
-- Git identity for this repo is Ram Kishore Namala <ramkishorenamala@gmail.com>. Ram does the pushing to GitHub.
+- Git identity for this repo is Ram Kishore Namala <ramkishorenamala@gmail.com>. Push to GitHub only when Ram asks.
+
+## Deployment
+- GitHub: `RamNamala/ram-portfolio` (public). Vercel project `ram-portfolio`, deployed on every push to `main`.
+- Live address: **https://ram-namala.vercel.app** (`ram-portfolio.vercel.app` belongs to someone else). `NEXT_PUBLIC_SITE_URL` in Vercel must match it; it's baked in at build time, so redeploy after changing it.
+- Vercel env (Production + Preview): `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAIL`, `PRIVACY_TERMS_JSON` (the build fails without it); optional `RESEND_API_KEY`, `CONTACT_NOTIFY_TO`, `RESEND_FROM`.
+- Supabase Auth URL configuration lists the live `/auth/callback` and the localhost one.
+- `E2E_BASE_URL=https://ram-namala.vercel.app pnpm test:e2e` runs the Playwright suite against the live site.
 - Never commit secrets, and never print keys in chat.
