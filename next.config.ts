@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  experimental: {
+    // Admin image uploads (files are capped at 4 MB in the action; Vercel's
+    // own request limit is 4.5 MB).
+    serverActions: { bodySizeLimit: "5mb" },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: supabaseHost
