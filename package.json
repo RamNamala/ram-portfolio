@@ -11,10 +11,16 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "privacy:scan": "node scripts/privacy-scan.mjs",
-    "privacy:scan:built": "node scripts/privacy-scan.mjs --built"
+    "privacy:scan:built": "node scripts/privacy-scan.mjs --built",
+    "snapshot": "node --env-file-if-exists=.env.local scripts/snapshot.ts",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
+    "db:push": "supabase db push",
+    "db:check": "node --env-file-if-exists=.env.local scripts/db-check.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.92.0",
@@ -35,6 +41,7 @@
     "eslint-config-next": "16.5.2",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "supabase": "^3.6.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

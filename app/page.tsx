@@ -1,4 +1,5 @@
 import { profile } from "@/content/profile";
+import { getFeaturedProjects } from "@/lib/data/projects";
 
 /**
  * Phase 2 placeholder: section anchors in PROMPT.md §6 order.
@@ -14,7 +15,10 @@ const sections = [
   { id: "contact", label: "Contact" },
 ] as const;
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Phase 3 probe of the cached data layer; replaced by the real sections in Phase 5.
+  const featured = await getFeaturedProjects();
+
   return (
     <>
       <section aria-labelledby="hero-title" className="bg-grid border-b border-line">
@@ -51,6 +55,15 @@ export default function HomePage() {
             <h2 id={`${s.id}-title`} className="mt-3 text-h3 font-medium">
               {s.label}
             </h2>
+            {s.id === "projects" && (
+              <ul className="mt-4 font-mono text-sm text-muted-foreground">
+                {featured.length === 0 ? (
+                  <li>No published projects yet.</li>
+                ) : (
+                  featured.map((p) => <li key={p.id}>{p.title}</li>)
+                )}
+              </ul>
+            )}
           </div>
         </section>
       ))}
