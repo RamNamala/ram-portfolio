@@ -14,7 +14,7 @@
     "privacy:scan:built": "node scripts/privacy-scan.mjs --built",
     "snapshot": "node --env-file-if-exists=.env.local scripts/snapshot.ts",
     "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
-    "db:push": "supabase db push",
+    "db:push": "supabase db push --remote",
     "db:check": "node --env-file-if-exists=.env.local scripts/db-check.ts"
   },
   "dependencies": {
@@ -45,5 +45,6 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },
-  "packageManager": "pnpm@12.29.0"
+  "packageManager": "pnpm@12.29.0",
+  "type": "module"
 }

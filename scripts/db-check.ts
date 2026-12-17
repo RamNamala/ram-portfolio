@@ -18,11 +18,23 @@ function fail(msg: string) {
   console.error(`  ✗ ${msg}`);
 }
 
+/** True only for a genuine permission denial (RLS / grants), not e.g. a missing table. */
+function isPermissionDenied(err: { code?: string; message?: string } | null): boolean {
+  if (!err) return false;
+  const msg = (err.message ?? "").toLowerCase();
+  return (
+    err.code === "42501" ||
+    msg.includes("row-level security") ||
+    msg.includes("permission denied") ||
+    msg.includes("unauthorized")
+  );
+}
+
 console.log("db-check:");
 
 // 1. Reachability: tiny read as anon (also the weekly health check).
 {
-  const { error } = await anon.from("projects").select("id", { head: true, count: "exact" });
+  const { error } = await anon.from("projects").select("id").limit(1);
   if (error) fail(`anon can query projects (Supabase paused or misconfigured?): ${error.message}`);
   else pass("Supabase reachable; anon can query projects");
 }
@@ -53,7 +65,8 @@ if (!healthOnly) {
       summary: "probe",
       category: ["Agents"],
     });
-    if (error) pass("anon cannot insert projects");
+    if (isPermissionDenied(error)) pass("anon cannot insert projects (RLS)");
+    else if (error) fail(`anon project insert failed for the wrong reason: ${error.message}`);
     else {
       fail("anon INSERTED into projects — RLS is broken");
       await service.from("projects").delete().eq("slug", "rls-probe-should-fail");
@@ -62,14 +75,26 @@ if (!healthOnly) {
 
   // 4. Anon cannot read or insert contact messages.
   {
+    // Seed one message as service so "anon sees nothing" is a meaningful test.
+    const { data: probe, error: seedErr } = await service
+      .from("contact_messages")
+      .insert({ name: "db-check probe", email: "probe@example.com", message: "rls probe" })
+      .select("id")
+      .single();
+    if (seedErr) fail(`service could not insert a probe message: ${seedErr.message}`);
     const { data, error } = await anon.from("contact_messages").select("id").limit(1);
-    if (error || (data ?? []).length === 0) pass("anon cannot read contact_messages");
+    if (error && !isPermissionDenied(error))
+      fail(`contact_messages read errored: ${error.message}`);
+    else if ((data ?? []).length === 0) pass("anon cannot read contact_messages");
     else fail("anon can READ contact_messages");
+    if (probe) await service.from("contact_messages").delete().eq("id", probe.id);
 
     const { error: insErr } = await anon
       .from("contact_messages")
       .insert({ name: "probe", email: "probe@example.com", message: "rls probe" });
-    if (insErr) pass("anon cannot insert contact_messages (server action only)");
+    if (isPermissionDenied(insErr))
+      pass("anon cannot insert contact_messages (server action only)");
+    else if (insErr) fail(`anon message insert failed for the wrong reason: ${insErr.message}`);
     else fail("anon INSERTED into contact_messages — must go through the server action");
   }
 
@@ -85,11 +110,14 @@ if (!healthOnly) {
   {
     const { error } = await anon.storage
       .from("project-images")
-      .upload("rls-probe/should-fail.txt", new Blob(["x"]), { contentType: "image/webp" });
-    if (error) pass("anon cannot upload to project-images");
+      .upload("rls-probe/should-fail.webp", new Blob(["x"], { type: "image/webp" }), {
+        contentType: "image/webp",
+      });
+    if (isPermissionDenied(error)) pass("anon cannot upload to project-images");
+    else if (error) fail(`anon upload failed for the wrong reason: ${error.message}`);
     else {
       fail("anon UPLOADED to project-images — storage policy is broken");
-      await service.storage.from("project-images").remove(["rls-probe/should-fail.txt"]);
+      await service.storage.from("project-images").remove(["rls-probe/should-fail.webp"]);
     }
   }
 }
