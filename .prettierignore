@@ -1,0 +1,5 @@
+_source/
+node_modules/
+.next/
+pnpm-lock.yaml
+content/snapshot/

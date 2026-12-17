@@ -1,5 +1,7 @@
 # private source material — never commit
 _source/
+# generated privacy denylist (teammate names / roll numbers) — never commit
+scripts/privacy-terms.local.json
 
 # env
 .env*
@@ -7,6 +9,20 @@ _source/
 
 # deps / build
 node_modules/
+.pnp
+.pnp.*
 .next/
 out/
+build/
 .vercel/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.pnpm-debug.log*
