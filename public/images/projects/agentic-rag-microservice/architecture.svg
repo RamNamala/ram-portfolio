@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Agentic RAG Microservice architecture</title>
+  <desc id="d">A containerized FastAPI service runs a four-node LangGraph StateGraph that retrieves from a FAISS vector index with dense embeddings, validates structured output with Pydantic, and returns an answer with grounded citations.</desc>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".07"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5a524"/></marker>
+  </defs>
+  <style>
+    .t{font:500 15px 'IBM Plex Mono',ui-monospace,monospace;fill:#e6e9ef}
+    .s{font:400 12px 'IBM Plex Mono',ui-monospace,monospace;fill:#8c95a8;letter-spacing:.08em}
+    .h{font:600 22px Geist,ui-sans-serif,system-ui,sans-serif;fill:#e6e9ef}
+    .box{fill:#0f1420;stroke:#2b3445;stroke-width:1.5}
+    .acc{fill:#1a1408;stroke:#f5a524;stroke-width:1.5}
+    .ln{stroke:#f5a524;stroke-width:2;fill:none}
+    .n{fill:#f5a524}
+  </style>
+  <rect width="1200" height="675" fill="#0b0f17"/><rect width="1200" height="675" fill="url(#g)"/>
+  <text class="s" x="48" y="56">ARCHITECTURE // AGENTIC RAG MICROSERVICE</text>
+  <rect class="box" x="48" y="285" width="160" height="90" rx="10"/>
+  <text class="t" x="128" y="335" text-anchor="middle">Question</text>
+  <path class="ln" d="M208 330H270" marker-end="url(#a)"/>
+  <rect class="acc" x="270" y="120" width="620" height="420" rx="14" stroke-dasharray="6 6"/>
+  <text class="s" x="290" y="150">DOCKER CONTAINER</text>
+  <text class="h" x="580" y="190" text-anchor="middle">FastAPI service</text>
+  <rect class="box" x="310" y="220" width="540" height="200" rx="10"/>
+  <text class="t" x="580" y="252" text-anchor="middle">LangGraph StateGraph · 4 nodes</text>
+  <g>
+    <circle class="n" cx="380" cy="330" r="16"/><circle class="n" cx="510" cy="330" r="16"/>
+    <circle class="n" cx="650" cy="330" r="16"/><circle class="n" cx="780" cy="330" r="16"/>
+    <path class="ln" d="M398 330H490" marker-end="url(#a)"/><path class="ln" d="M528 330H630" marker-end="url(#a)"/><path class="ln" d="M668 330H760" marker-end="url(#a)"/>
+    <text class="s" x="580" y="392" text-anchor="middle">SHARED GRAPH STATE</text>
+  </g>
+  <rect class="box" x="310" y="440" width="540" height="64" rx="8"/>
+  <text class="t" x="580" y="478" text-anchor="middle">Pydantic schema validation</text>
+  <rect class="box" x="320" y="580" width="520" height="64" rx="10"/>
+  <text class="t" x="580" y="618" text-anchor="middle">FAISS vector index · dense embeddings</text>
+  <path class="ln" d="M580 580V540" marker-end="url(#a)"/>
+  <path class="ln" d="M890 330H960" marker-end="url(#a)"/>
+  <rect class="box" x="960" y="270" width="200" height="120" rx="10"/>
+  <text class="t" x="1060" y="322" text-anchor="middle">Answer +</text>
+  <text class="t" x="1060" y="346" text-anchor="middle">grounded</text>
+  <text class="t" x="1060" y="370" text-anchor="middle">citations</text>
+</svg>

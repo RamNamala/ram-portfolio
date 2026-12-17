@@ -1,0 +1,123 @@
+% Ram Kishore Namala — AI Engineer (merged public resume)
+% Merged from the three resumes in _source/ (AI/ML Platform, Agentic AI,
+% Forward Deployed). No phone number (public download). No new facts:
+% every bullet and metric comes from those resumes.
+% Build: tectonic -X compile resume/ram-kishore-namala-ai-engineer.tex --outdir public/resume
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[left=0.52in, right=0.52in, top=0.48in, bottom=0.48in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{mathptmx}
+\usepackage{setspace}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black,
+    pdftitle={Ram Kishore Namala - AI Engineer},
+    pdfauthor={Ram Kishore Namala},
+}
+
+\definecolor{sectionblue}{RGB}{58, 93, 148}
+
+\titleformat{\section}
+  {\normalfont\large\color{sectionblue}}{\thesection}{0em}{}[{\vspace{-0.4ex}\color{sectionblue}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\setstretch{1.08}
+\emergencystretch=3em
+\setlist[itemize]{leftmargin=0.15in, itemsep=2.2pt, parsep=0pt, topsep=3pt}
+
+\begin{document}
+\pagestyle{plain}
+
+% HEADER (no phone number on the public version)
+\begin{center}
+    {\Large \textbf{Ram Kishore Namala}} \\
+    \vspace{2pt}
+    AI Engineer $|$ Dallas, TX $|$ \href{mailto:ramkishorenamala@gmail.com}{ramkishorenamala@gmail.com} \\
+    \href{https://www.linkedin.com/in/ramkishore-namala}{linkedin.com/in/ramkishore-namala} $|$ \href{https://github.com/RamNamala}{github.com/RamNamala}
+\end{center}
+\vspace{-6pt}
+
+\section*{PROFESSIONAL PROFILE}
+\noindent AI Engineer with 4+ years of production engineering experience (MS in Computer Science, 3.8 GPA) building LLM platforms, stateful agent systems, and Hybrid RAG in regulated enterprise environments. Combines async Python backends (FastAPI, Apache Kafka, Redis), multi-provider LLM gateways on AWS Bedrock and Azure OpenAI, agent orchestration (LangGraph, MCP), continuous evaluation harnesses (RAGAS, LLM-as-a-Judge), and zero-trust guardrails---cutting P95 latency from 1.85s to 1.14s and lowering monthly token and compute spend by over 30\% across 45,000+ daily requests.
+
+\section*{EDUCATION}
+\noindent \textbf{Master of Science in Computer Science} --- University of Central Missouri \hfill \textbf{GPA: 3.8 / 4.0}
+
+\section*{PROFESSIONAL EXPERIENCE}
+
+\noindent \textbf{AI Engineer} $|$ Aetna, Hartford, CT \hfill \textbf{Aug 2025 -- Present}
+\begin{itemize}
+    \item Architected and operated asynchronous \textbf{Python (FastAPI)} inference and Server-Sent Events (SSE) streaming microservices and stateful \textbf{LangGraph} / \textbf{MCP} agent workflows serving \textbf{45,000+ daily requests}, with non-blocking I/O, backpressure controls, \textbf{OAuth2/JWT + RBAC}, and strict \textbf{Pydantic} contracts.
+    \item Designed a multi-provider LLM gateway on \textbf{AWS Bedrock} and \textbf{Azure OpenAI} with tiered model routing, context compaction, token/step circuit breakers, fallback chains, and \textbf{Redis} semantic caching---reducing monthly token and compute spend by \textbf{over 30\%}.
+    \item Built and tuned Hybrid RAG ingestion and indexing pipelines across \textbf{250,000+ policy and clinical documents} using \textbf{PostgreSQL (pgvector)}, \textbf{LlamaIndex}, BM25, dense embeddings, and Reciprocal Rank Fusion (RRF) with inline source citations, owning schema migrations and index performance.
+    \item Separated stateless RAG retrieval from durable cross-session agent memory using \textbf{Redis state checkpointing} and crash recovery; bounded agent autonomy with least-privilege RBAC, scoped tool-calling permissions, and \textbf{human-in-the-loop (HITL)} approval gates for high-impact actions.
+    \item Engineered event-driven \textbf{Apache Kafka} workers with idempotent retries and dead-letter handling, instrumenting traces and cost telemetry via \textbf{OpenTelemetry} and \textbf{MLflow} to cut end-to-end P95 latency from \textbf{1.85s to 1.14s}.
+    \item Automated evaluation and regression gates (\textbf{RAGAS}, \textbf{LLM-as-a-Judge}) across \textbf{1,200+ golden test cases} in \textbf{Azure DevOps CI/CD}, deploying via \textbf{Docker}, \textbf{Kubernetes}, and \textbf{Terraform} and blocking prompt, tool-schema, or model regressions before rollout.
+    \item Partnered with clinical operations leads, product managers, and UX designers to ship real-time \textbf{React / TypeScript} streaming interfaces (SSE, inline citations, HITL review actions), and built shared SDKs, prompt-injection filters, and real-time reversible \textbf{PII/PHI redaction} middleware reused across teams.
+\end{itemize}
+\noindent \textbf{Core Stack:} Python (asyncio, FastAPI), LangGraph, LangChain, LlamaIndex, MCP, PostgreSQL (pgvector), Apache Kafka, Redis, AWS Bedrock, Azure OpenAI, RAGAS, OpenTelemetry, MLflow, React, TypeScript, Docker, Kubernetes, Terraform, OAuth2/JWT, CI/CD.
+
+\vspace{6pt}
+
+\noindent \textbf{AI Engineer} $|$ OpenText, Hyderabad, India \hfill \textbf{Jan 2022 -- Jun 2024}
+\begin{itemize}
+    \item Engineered high-concurrency asynchronous \textbf{FastAPI} REST microservices with strict \textbf{Pydantic} contracts, auth middleware, structured logging, and automated \textbf{pytest} suites---sustaining \textbf{650+ requests/sec at 99.9\% uptime} across enterprise content platforms.
+    \item Built automated batch ingestion, \textbf{SQL Server} schema/query optimization, and \textbf{OpenCV} OCR preprocessing pipelines (deskewing, denoising, layout-aware extraction) to index metadata and features across \textbf{1.8M+ unstructured documents}.
+    \item Trained, fine-tuned, and deployed multi-class NLP and deep learning models in \textbf{PyTorch}, \textbf{TensorFlow}, and \textbf{Hugging Face Transformers} across \textbf{35+ taxonomies}, achieving \textbf{over 93\% macro F1-score} and sharply reducing manual document triage.
+    \item Cut production inference latency from \textbf{480ms to 280ms} via stratified k-fold cross-validation, Bayesian hyperparameter tuning, and \textbf{ONNX Runtime} quantization on \textbf{Microsoft Azure Machine Learning}.
+    \item Standardized reusable Python feature-engineering packages (\textbf{Pandas}, \textbf{NumPy}, \textbf{spaCy}), \textbf{Docker} base images, and \textbf{MLflow} registries with CI/CD release gates, compressing retraining-to-production cycles from \textbf{3 weeks to 4 days}.
+\end{itemize}
+\noindent \textbf{Core Stack:} Python, FastAPI, Pydantic, PyTorch, TensorFlow, Hugging Face Transformers, ONNX Runtime, OpenCV, spaCy, SQL Server, Azure ML, Docker, MLflow, pytest, CI/CD, Git.
+
+\newpage
+
+\noindent \textbf{Associate Software Engineer} $|$ National Institute of Electronics \& Information Technology (NIELIT), India \hfill \textbf{May 2021 -- Dec 2021}
+\begin{itemize}
+    \item Engineered modular, version-controlled \textbf{Python} and \textbf{PostgreSQL} ETL pipelines across \textbf{6 institutional data sources (28,500+ records)}, implementing relational schema normalization, parameterized SQL queries, and automated data-validation checks.
+    \item Built and evaluated \textbf{Scikit-learn} and \textbf{XGBoost} classification pipelines to forecast student academic tiers and early attrition risk, reaching \textbf{around 90\% Precision and F1-score} via 10-fold stratified cross-validation.
+    \item Packaged scoring workflows into scheduled, unit-tested \textbf{Linux/Python} batch jobs with \textbf{Git} version control and \textbf{SHAP} explainability diagnostics, making automated scoring auditable for non-technical operators.
+\end{itemize}
+\noindent \textbf{Core Stack:} Python, SQL, PostgreSQL, Linux, Unit Testing, ETL Pipelines, Scikit-learn, XGBoost, Pandas, NumPy, SHAP, Git.
+
+\section*{SELECTED ENGINEERING PROJECTS}
+
+\noindent \textbf{Zero-Trust AI Control Plane} $|$ \href{https://github.com/RamNamala/zero-trust-ai-control-plane}{github.com/RamNamala/zero-trust-ai-control-plane}
+\begin{itemize}
+    \item Open-sourced a multi-provider AI gateway and control plane enforcing JWT/RBAC authentication, rate limiting, scoped \textbf{MCP} tool routing, reversible \textbf{PII redaction}, and timeout/failover policies, verified by \textbf{348 automated unit and integration tests} in GitHub Actions CI.
+\end{itemize}
+
+\vspace{3pt}
+\noindent \textbf{Agentic RAG Microservice} $|$ \href{https://github.com/RamNamala/Policy-rag-agent}{github.com/RamNamala/Policy-rag-agent}
+\begin{itemize}
+    \item Built a containerized \textbf{FastAPI} service running a four-node \textbf{LangGraph StateGraph} over \textbf{FAISS} dense retrieval, with strict \textbf{Pydantic} validation and grounded citation synthesis.
+\end{itemize}
+
+\vspace{3pt}
+\noindent \textbf{AI-Assisted Desktop Workflow \& Tracking Application}
+\begin{itemize}
+    \item Built a local-first \textbf{Tauri 2 / React / TypeScript / Tailwind CSS / SQLite} desktop application integrating structured natural-language LLM capture parsing to turn unstructured input into structured workflow tracking.
+\end{itemize}
+
+\section*{CERTIFICATIONS}
+\begin{itemize}
+    \item \textbf{Microsoft Certified: Azure AI Engineer Associate (AI-102)}
+    \item \textbf{AWS Certified Machine Learning Engineer -- Associate} (In Progress)
+\end{itemize}
+
+\section*{TECHNICAL SKILLS}
+\begin{itemize}
+    \item \textbf{Languages \& APIs:} Python (asyncio, FastAPI, Pydantic), SQL, TypeScript, JavaScript, REST APIs, Server-Sent Events (SSE), gRPC, OAuth2/JWT, RBAC.
+    \item \textbf{ML, Retrieval \& LLM:} PyTorch, TensorFlow, Hugging Face Transformers, ONNX Runtime, Scikit-learn, XGBoost, OpenCV, spaCy, SHAP, Hybrid RAG (pgvector, FAISS, BM25, RRF), LlamaIndex, AWS Bedrock, Azure OpenAI.
+    \item \textbf{Agents \& Evals:} LangGraph, LangChain, Model Context Protocol (MCP), Stateful Multi-Agent Workflows, Durable State Checkpointing (Redis, PostgreSQL), Tool Calling, HITL Workflows, RAGAS, LLM-as-a-Judge, Golden Dataset Regression CI, Prompt-Injection Defense, Reversible PII/PHI Redaction.
+    \item \textbf{Data, Infrastructure \& MLOps:} Apache Kafka, Apache Spark, Redis, PostgreSQL, SQL Server, Docker, Kubernetes, Terraform, MLflow, OpenTelemetry, Azure ML, CI/CD (GitHub Actions, Azure DevOps), pytest, Linux, Git.
+    \item \textbf{Full-Stack:} React, Next.js, Tailwind CSS, Tauri, SQLite, streaming UIs (SSE), ETL \& legacy data integration.
+\end{itemize}
+
+\end{document}

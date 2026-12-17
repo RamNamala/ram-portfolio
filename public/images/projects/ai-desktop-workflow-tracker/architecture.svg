@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">AI-Assisted Desktop Workflow and Tracking App architecture</title>
+  <desc id="d">A local-first Tauri 2 desktop app with a React, TypeScript and Tailwind CSS interface. Natural-language input goes through structured LLM capture parsing and is stored as structured tracking records in a local SQLite database.</desc>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".07"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5a524"/></marker>
+  </defs>
+  <style>
+    .t{font:500 15px 'IBM Plex Mono',ui-monospace,monospace;fill:#e6e9ef}
+    .s{font:400 12px 'IBM Plex Mono',ui-monospace,monospace;fill:#8c95a8;letter-spacing:.08em}
+    .h{font:600 22px Geist,ui-sans-serif,system-ui,sans-serif;fill:#e6e9ef}
+    .box{fill:#0f1420;stroke:#2b3445;stroke-width:1.5}
+    .acc{fill:#1a1408;stroke:#f5a524;stroke-width:1.5}
+    .ln{stroke:#f5a524;stroke-width:2;fill:none}
+  </style>
+  <rect width="1200" height="675" fill="#0b0f17"/><rect width="1200" height="675" fill="url(#g)"/>
+  <text class="s" x="48" y="56">ARCHITECTURE // AI-ASSISTED DESKTOP WORKFLOW &amp; TRACKING APP</text>
+  <rect class="acc" x="80" y="110" width="1040" height="500" rx="16"/>
+  <text class="h" x="600" y="152" text-anchor="middle">Tauri 2 desktop app · local-first</text>
+  <rect class="box" x="120" y="200" width="300" height="140" rx="10"/>
+  <text class="t" x="270" y="240" text-anchor="middle">Natural-language</text>
+  <text class="t" x="270" y="264" text-anchor="middle">capture</text>
+  <text class="s" x="270" y="304" text-anchor="middle">UNSTRUCTURED INPUT</text>
+  <path class="ln" d="M420 270H480" marker-end="url(#a)"/>
+  <rect class="box" x="480" y="200" width="300" height="140" rx="10"/>
+  <text class="t" x="630" y="240" text-anchor="middle">Structured LLM</text>
+  <text class="t" x="630" y="264" text-anchor="middle">capture parsing</text>
+  <text class="s" x="630" y="304" text-anchor="middle">TEXT → RECORDS</text>
+  <path class="ln" d="M780 270H840" marker-end="url(#a)"/>
+  <rect class="box" x="840" y="200" width="240" height="140" rx="10"/>
+  <text class="t" x="960" y="252" text-anchor="middle">SQLite</text>
+  <text class="s" x="960" y="290" text-anchor="middle">LOCAL PERSISTENCE</text>
+  <rect class="box" x="120" y="390" width="960" height="170" rx="10"/>
+  <text class="t" x="600" y="450" text-anchor="middle">React · TypeScript · Tailwind CSS interface</text>
+  <text class="s" x="600" y="490" text-anchor="middle">MULTI-STEP WORKFLOW TRACKING</text>
+  <path class="ln" d="M960 340V390" marker-end="url(#a)"/>
+</svg>

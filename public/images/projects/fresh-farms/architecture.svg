@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Fresh Farms stubble marketplace flow and modules</title>
+  <desc id="d">Stubble moves from the farmer to a warehouse to the consumer instead of being burned. A Django application with an SQLite database has three role-based modules with separate sign-up, login and dashboards: Farmer (list and manage stubble, payment management), Consumer (browse farmers, book stubble, arrange transport) and Admin (validate farmers and consumers, control all bookings and transactions).</desc>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".07"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5a524"/></marker>
+  </defs>
+  <style>
+    .t{font:500 15px 'IBM Plex Mono',ui-monospace,monospace;fill:#e6e9ef}
+    .s{font:400 12px 'IBM Plex Mono',ui-monospace,monospace;fill:#8c95a8;letter-spacing:.06em}
+    .h{font:600 20px Geist,ui-sans-serif,system-ui,sans-serif;fill:#e6e9ef}
+    .box{fill:#0f1420;stroke:#2b3445;stroke-width:1.5}
+    .acc{fill:#1a1408;stroke:#f5a524;stroke-width:1.5}
+    .ln{stroke:#f5a524;stroke-width:2;fill:none}
+  </style>
+  <rect width="1200" height="675" fill="#0b0f17"/><rect width="1200" height="675" fill="url(#g)"/>
+  <text class="s" x="48" y="56">FLOW // FRESH FARMS · STUBBLE MARKETPLACE</text>
+  <rect class="acc" x="120" y="96" width="240" height="84" rx="10"/><text class="h" x="240" y="145" text-anchor="middle">Farmer</text>
+  <path class="ln" d="M360 138H480" marker-end="url(#a)"/>
+  <rect class="acc" x="480" y="96" width="240" height="84" rx="10"/><text class="h" x="600" y="145" text-anchor="middle">Warehouse</text>
+  <path class="ln" d="M720 138H840" marker-end="url(#a)"/>
+  <rect class="acc" x="840" y="96" width="240" height="84" rx="10"/><text class="h" x="960" y="145" text-anchor="middle">Consumer</text>
+  <text class="s" x="600" y="216" text-anchor="middle">STUBBLE IS SOLD AND MOVED INSTEAD OF BURNED</text>
+  <rect class="box" x="80" y="246" width="1040" height="380" rx="14"/>
+  <text class="s" x="104" y="276">DJANGO APP (AUTH · ORM · TEMPLATES) · SQLITE · HTML/CSS/BOOTSTRAP</text>
+  <g>
+    <rect class="box" x="104" y="296" width="320" height="300" rx="10"/>
+    <text class="h" x="264" y="336" text-anchor="middle">Farmer module</text>
+    <text class="t" x="128" y="384">· Sign-up / login</text><text class="t" x="128" y="414">· Dashboard</text>
+    <text class="t" x="128" y="444">· List &amp; manage stubble</text><text class="t" x="128" y="474">· Payment management</text>
+    <rect class="box" x="440" y="296" width="320" height="300" rx="10"/>
+    <text class="h" x="600" y="336" text-anchor="middle">Consumer module</text>
+    <text class="t" x="464" y="384">· Sign-up / login</text><text class="t" x="464" y="414">· Dashboard</text>
+    <text class="t" x="464" y="444">· Browse farmers</text><text class="t" x="464" y="474">· Book stubble</text><text class="t" x="464" y="504">· Arrange transport</text>
+    <rect class="box" x="776" y="296" width="320" height="300" rx="10"/>
+    <text class="h" x="936" y="336" text-anchor="middle">Admin module</text>
+    <text class="t" x="800" y="384">· Sign-up / login</text><text class="t" x="800" y="414">· Dashboard</text>
+    <text class="t" x="800" y="444">· Validate farmers</text><text class="t" x="822" y="474">and consumers</text><text class="t" x="800" y="504">· Control all bookings</text><text class="t" x="822" y="534">and transactions</text>
+  </g>
+</svg>

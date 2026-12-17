@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">I-MACH CNN-LSTM image captioning architecture</title>
+  <desc id="d">An image resized to 299 by 299 goes through Xception pretrained on ImageNet to a 2048-dimensional feature, then Dropout 0.5 and Dense 256 with ReLU. The partial caption goes through an Embedding of 256 with masking, Dropout 0.5 and an LSTM of 256. The two branches are added, passed through Dense 256 with ReLU and a softmax over a 7,577-token vocabulary to predict the next word of the caption.</desc>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".07"/></pattern>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f5a524"/></marker>
+  </defs>
+  <style>
+    .t{font:500 15px 'IBM Plex Mono',ui-monospace,monospace;fill:#e6e9ef}
+    .s{font:400 12px 'IBM Plex Mono',ui-monospace,monospace;fill:#8c95a8;letter-spacing:.06em}
+    .box{fill:#0f1420;stroke:#2b3445;stroke-width:1.5}
+    .acc{fill:#1a1408;stroke:#f5a524;stroke-width:1.5}
+    .ln{stroke:#f5a524;stroke-width:2;fill:none}
+  </style>
+  <rect width="1200" height="675" fill="#0b0f17"/><rect width="1200" height="675" fill="url(#g)"/>
+  <text class="s" x="48" y="56">ARCHITECTURE // I-MACH · CNN-LSTM CAPTIONING (KERAS)</text>
+  <text class="s" x="60" y="130">IMAGE BRANCH</text>
+  <rect class="box" x="60" y="146" width="170" height="70" rx="8"/><text class="t" x="145" y="178" text-anchor="middle">Image</text><text class="s" x="145" y="200" text-anchor="middle">299 × 299</text>
+  <path class="ln" d="M230 181H270" marker-end="url(#a)"/>
+  <rect class="acc" x="270" y="146" width="230" height="70" rx="8"/><text class="t" x="385" y="178" text-anchor="middle">Xception</text><text class="s" x="385" y="200" text-anchor="middle">IMAGENET · AVG POOL</text>
+  <path class="ln" d="M500 181H540" marker-end="url(#a)"/>
+  <rect class="box" x="540" y="146" width="150" height="70" rx="8"/><text class="t" x="615" y="188" text-anchor="middle">2048-d</text>
+  <path class="ln" d="M690 181H730" marker-end="url(#a)"/>
+  <rect class="box" x="730" y="146" width="190" height="70" rx="8"/><text class="t" x="825" y="178" text-anchor="middle">Dropout 0.5</text><text class="t" x="825" y="200" text-anchor="middle">Dense 256 ReLU</text>
+  <text class="s" x="60" y="300">TEXT BRANCH</text>
+  <rect class="box" x="60" y="316" width="170" height="70" rx="8"/><text class="t" x="145" y="348" text-anchor="middle">Caption</text><text class="s" x="145" y="370" text-anchor="middle">SO FAR · MAX 32</text>
+  <path class="ln" d="M230 351H270" marker-end="url(#a)"/>
+  <rect class="box" x="270" y="316" width="230" height="70" rx="8"/><text class="t" x="385" y="348" text-anchor="middle">Embedding 256</text><text class="s" x="385" y="370" text-anchor="middle">MASK_ZERO</text>
+  <path class="ln" d="M500 351H540" marker-end="url(#a)"/>
+  <rect class="box" x="540" y="316" width="150" height="70" rx="8"/><text class="t" x="615" y="358" text-anchor="middle">Dropout 0.5</text>
+  <path class="ln" d="M690 351H730" marker-end="url(#a)"/>
+  <rect class="acc" x="730" y="316" width="190" height="70" rx="8"/><text class="t" x="825" y="358" text-anchor="middle">LSTM 256</text>
+  <path class="ln" d="M920 181C990 181 990 250 1010 262" marker-end="url(#a)"/>
+  <path class="ln" d="M920 351C990 351 990 290 1010 280" marker-end="url(#a)"/>
+  <circle cx="1040" cy="270" r="28" class="acc"/><text x="1040" y="281" text-anchor="middle" font-size="30" font-weight="600" fill="#f5a524" font-family="ui-monospace,monospace">+</text>
+  <text class="s" x="1040" y="226" text-anchor="middle">ADD</text>
+  <path class="ln" d="M1040 298V440" marker-end="url(#a)"/>
+  <rect class="box" x="930" y="440" width="220" height="56" rx="8"/><text class="t" x="1040" y="474" text-anchor="middle">Dense 256 ReLU</text>
+  <path class="ln" d="M930 468H880" marker-end="url(#a)"/>
+  <rect class="acc" x="620" y="440" width="260" height="56" rx="8"/><text class="t" x="750" y="474" text-anchor="middle">Softmax · 7,577 tokens</text>
+  <path class="ln" d="M620 468H570" marker-end="url(#a)"/>
+  <rect class="box" x="270" y="440" width="300" height="56" rx="8"/><text class="t" x="420" y="474" text-anchor="middle">next word → caption</text>
+  <text class="s" x="60" y="560">TRAINING: FLICKR8K (8,092 IMAGES × 5 CAPTIONS) · 6,000 TRAIN IMAGES · ADAM · CATEGORICAL CROSS-ENTROPY · 10 EPOCHS</text>
+  <text class="s" x="60" y="590">CAPTIONS WRAPPED IN &lt;start&gt; / &lt;end&gt; · XCEPTION FEATURES PRE-EXTRACTED ONCE AND CACHED</text>
+</svg>

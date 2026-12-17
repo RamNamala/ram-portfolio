@@ -1,4 +1,202 @@
 {
-  "generated_at": "2026-12-17T06:21:50.173Z",
-  "projects": []
+  "generated_at": "2026-12-17T06:34:10.697Z",
+  "projects": [
+    {
+      "id": "46dd6978-70b5-4a77-abc9-734f343c96ec",
+      "slug": "zero-trust-ai-control-plane",
+      "title": "Zero-Trust AI Control Plane",
+      "summary": "Multi-provider AI gateway with JWT/RBAC, rate limiting, MCP tool routing, reversible PII redaction and failover, backed by 348 tests in CI.",
+      "body_md": "## Problem\n\nApplications and agents that call several LLM providers need the same controls on every call: who may call, how often, which tools an agent may reach, what sensitive data leaves, and what happens when a provider is slow or down. Re-implementing that in each app duplicates the work and lets the rules drift apart.\n\n## My role\n\nI designed and built the control plane and open-sourced it.\n\n## Approach\n\nA single, deterministic gateway sits in front of every provider and enforces the policies on each request:\n\n- **JWT / RBAC authentication**: every caller is identified and authorized.\n- **Rate limiting**: per-caller limits.\n- **Reversible PII redaction**: sensitive values are replaced before a prompt leaves the gateway and can be restored afterwards.\n- **Scoped MCP tool routing**: agents reach tools through the gateway with scoped permissions.\n- **Timeout and failover policies**: requests can fall over across providers.\n\n![Zero-Trust AI Control Plane: a client calls one gateway that applies JWT/RBAC, rate limiting, reversible PII redaction, MCP tool routing and timeout/failover before reaching multiple LLM providers and MCP tools.](/images/projects/zero-trust-ai-control-plane/architecture.svg)\n\n## Key decisions\n\n- **One enforcement point instead of per-app controls.** Auth, limits, redaction and routing live in one place, so every caller gets the same rules.\n- **Reversible rather than one-way redaction.** Models don't see the raw values, while callers can still get a usable answer back.\n- **Failover as policy.** Timeouts and provider fallbacks are part of the gateway's configuration rather than each client's code.\n\n## Results\n\n- **348 automated unit and integration tests** run continuously in GitHub Actions CI.\n",
+      "order": 1,
+      "status": "shipped",
+      "category": [
+        "AI Platform",
+        "Agents"
+      ],
+      "tags": [
+        "JWT / RBAC",
+        "Rate limiting",
+        "MCP",
+        "PII redaction",
+        "Failover",
+        "Multi-provider LLM",
+        "GitHub Actions"
+      ],
+      "featured": true,
+      "published": true,
+      "award": null,
+      "role": null,
+      "team_size": null,
+      "repo_url": "https://github.com/RamNamala/zero-trust-ai-control-plane",
+      "demo_url": null,
+      "cover_path": "/images/projects/zero-trust-ai-control-plane/architecture.svg",
+      "gallery_paths": [],
+      "metrics": [
+        {
+          "label": "automated unit & integration tests in CI",
+          "value": "348"
+        }
+      ],
+      "created_at": "2026-12-17T06:34:08.794453+00:00",
+      "updated_at": "2026-12-17T06:34:08.794453+00:00"
+    },
+    {
+      "id": "c3e6f603-c28f-4620-bf62-64887a773147",
+      "slug": "agentic-rag-microservice",
+      "title": "Agentic RAG Microservice",
+      "summary": "Containerized FastAPI retrieval service: a four-node LangGraph StateGraph over FAISS, with Pydantic validation and grounded citations.",
+      "body_md": "## Problem\n\nQuestion answering over policy documents is only useful if every answer is grounded in the source text and comes back in a predictable shape. The goal was a small service that could be deployed quickly as a template for grounded enterprise Q&A.\n\n## My role\n\nI designed and built the service.\n\n## Approach\n\n- A **FastAPI** service, containerized with Docker.\n- A **four-node LangGraph StateGraph** orchestrates the request, passing shared state between steps.\n- **FAISS** vector indexing with dense embeddings handles retrieval.\n- Answers are synthesized with **grounded citations**.\n- **Pydantic** schemas strictly validate the structured output.\n\n![Agentic RAG Microservice: a question enters a containerized FastAPI service, flows through a four-node LangGraph StateGraph that retrieves from a FAISS index, is validated by Pydantic, and returns an answer with grounded citations.](/images/projects/agentic-rag-microservice/architecture.svg)\n\n## Key decisions\n\n- **An explicit graph instead of one long prompt chain.** Each step is its own node with shared state, which keeps the flow inspectable.\n- **Strict schema validation.** Output that doesn't match the Pydantic contract is rejected instead of being passed on.\n- **Template-first.** Containerized so it can be redeployed for other document sets.\n",
+      "order": 2,
+      "status": "shipped",
+      "category": [
+        "Agents",
+        "AI Platform"
+      ],
+      "tags": [
+        "FastAPI",
+        "LangGraph",
+        "FAISS",
+        "Pydantic",
+        "Docker",
+        "RAG"
+      ],
+      "featured": true,
+      "published": true,
+      "award": null,
+      "role": null,
+      "team_size": null,
+      "repo_url": "https://github.com/RamNamala/Policy-rag-agent",
+      "demo_url": null,
+      "cover_path": "/images/projects/agentic-rag-microservice/architecture.svg",
+      "gallery_paths": [],
+      "metrics": [
+        {
+          "label": "LangGraph StateGraph nodes",
+          "value": "4"
+        }
+      ],
+      "created_at": "2026-12-17T06:34:09.403056+00:00",
+      "updated_at": "2026-12-17T06:34:09.403056+00:00"
+    },
+    {
+      "id": "e5e0e036-0920-4b62-8b02-7bdcaa7a0f8e",
+      "slug": "ai-desktop-workflow-tracker",
+      "title": "AI-Assisted Desktop Workflow & Tracking App",
+      "summary": "Local-first Tauri 2 desktop app (React, TypeScript, Tailwind, SQLite) that turns natural-language input into structured tracking via LLM parsing.",
+      "body_md": "## Problem\n\nTracking multi-step work usually means filling in forms. The goal was to let a user type what happened in plain language and have the app turn it into structured tracking records, stored locally.\n\n## My role\n\nI designed and built the application end to end.\n\n## Approach\n\n- A native **Tauri 2** desktop app with a **React**, **TypeScript** and **Tailwind CSS** interface.\n- **Structured LLM capture parsing** turns unstructured natural-language input into structured records.\n- Records persist deterministically in a local **SQLite** database, so the app is local-first.\n\n![AI-Assisted Desktop Workflow & Tracking App: inside a local-first Tauri 2 app, natural-language capture goes through structured LLM parsing into SQLite, shown in a React, TypeScript and Tailwind CSS interface.](/images/projects/ai-desktop-workflow-tracker/architecture.svg)\n\n## Key decisions\n\n- **Local-first storage.** Data lives in SQLite on the user's machine.\n- **Structured output from the LLM.** The model's job is to fill a defined structure, not to produce free text.\n- **A desktop shell (Tauri 2) around a web UI** for low-latency client-side integration.\n\n## Links\n\nThe source isn't public yet.\n",
+      "order": 3,
+      "status": "shipped",
+      "category": [
+        "Full-stack",
+        "AI Platform"
+      ],
+      "tags": [
+        "Tauri 2",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "SQLite",
+        "LLM parsing"
+      ],
+      "featured": true,
+      "published": true,
+      "award": null,
+      "role": null,
+      "team_size": null,
+      "repo_url": null,
+      "demo_url": null,
+      "cover_path": "/images/projects/ai-desktop-workflow-tracker/architecture.svg",
+      "gallery_paths": [],
+      "metrics": [],
+      "created_at": "2026-12-17T06:34:09.596469+00:00",
+      "updated_at": "2026-12-17T06:34:09.596469+00:00"
+    },
+    {
+      "id": "421dbae4-a823-4273-bc7f-8cfc401e3ce6",
+      "slug": "fresh-farms",
+      "title": "Fresh Farms: Stubble Management Platform",
+      "summary": "Hackathon-winning marketplace connecting farmers and industry buyers so crop stubble is sold and moved instead of burned.",
+      "body_md": "## Problem\n\nThe problem was assigned to our team at the event, under the Agriculture theme. Farmers in North India burn crop stubble, which drives air pollution and degrades the soil, while many industries can use stubble: fodder, bio-power, packaging, fertilizer, paper and mushroom cultivation.\n\n## My role\n\nI led a team of five.\n\n## What we built\n\nA marketplace that connects farmers with industry buyers so stubble gets sold and moved instead of burned. Stubble flows **Farmer → Warehouse → Consumer**.\n\nThree role-based modules, each with its own sign-up, login and dashboard:\n\n- **Farmer**: list and manage stubble, and manage payments.\n- **Consumer**: browse farmers, book stubble and arrange transport.\n- **Admin**: validate farmers and consumers, and control all bookings and transactions.\n\n![Fresh Farms: stubble moves from farmer to warehouse to consumer; a Django app with SQLite has Farmer, Consumer and Admin modules with separate sign-up, login and dashboards.](/images/projects/fresh-farms/architecture.svg)\n\n## Tech\n\nPython and Django (auth, ORM, templates), SQLite, and HTML/CSS with Bootstrap.\n\n## Result\n\n**1st place**, judged by an Enterprise Architect from Intel.\n",
+      "order": 10,
+      "status": "archived",
+      "category": [
+        "Academic",
+        "Full-stack"
+      ],
+      "tags": [
+        "Python",
+        "Django",
+        "SQLite",
+        "HTML/CSS",
+        "Bootstrap"
+      ],
+      "featured": false,
+      "published": true,
+      "award": "1st place, KL University Hyderabad hackathon",
+      "role": "Team lead",
+      "team_size": 5,
+      "repo_url": null,
+      "demo_url": null,
+      "cover_path": "/images/projects/fresh-farms/architecture.svg",
+      "gallery_paths": [],
+      "metrics": [
+        {
+          "label": "place at the KL University Hyderabad hackathon",
+          "value": "1st"
+        },
+        {
+          "label": "team members",
+          "value": "5"
+        }
+      ],
+      "created_at": "2026-12-17T06:34:09.749403+00:00",
+      "updated_at": "2026-12-17T06:34:09.749403+00:00"
+    },
+    {
+      "id": "e9a96187-c77d-4d5d-ad80-4ef0e8e5658b",
+      "slug": "i-mach",
+      "title": "I-MACH: Image Captioning with a CNN-LSTM",
+      "summary": "Project Expo winner: a Keras CNN-LSTM that captions images, with Xception image features and an LSTM language model trained on Flickr8k.",
+      "body_md": "## Problem\n\nDescribe the content of an image in a natural-language sentence. Captioning helps visually impaired users understand images and makes photo collections searchable.\n\n## My role\n\nBuilt with a team of three.\n\n## Approach\n\nA CNN encoder and an LSTM language model, merged into one Keras model:\n\n- **Image branch:** images are resized to 299×299 and passed through **Xception pretrained on ImageNet** (`include_top=False`, global average pooling), giving a 2048-d feature. The features are extracted once and cached. Then Dropout(0.5) → Dense(256, ReLU).\n- **Text branch:** the caption so far goes through Embedding(256, `mask_zero`) → Dropout(0.5) → LSTM(256).\n- **Decoder:** the two branches are merged by addition → Dense(256, ReLU) → softmax over a **7,577-token** vocabulary, predicting the next word. Captions are wrapped in `<start>` / `<end>` tokens, with a maximum length of 32.\n\n![I-MACH: image to Xception to 2048-d to Dense 256, plus caption to Embedding to LSTM 256; the branches are added, then Dense 256 and softmax over 7,577 tokens predict the next word.](/images/projects/i-mach/architecture.svg)\n\n## Data & training\n\n- **Flickr8k**: 8,092 images × 5 captions each, with 6,000 images used for training.\n- **Caption cleaning**: lowercasing, removing punctuation, and dropping numeric and single-character tokens; a Keras Tokenizer builds the vocabulary.\n- **Training**: Adam with categorical cross-entropy, a custom Python data generator, 10 epochs, and a checkpoint saved per epoch.\n- **Inference** ran locally.\n\n## Example outputs\n\nReal captions generated by the trained model:\n\n> \"motorcycle racer is riding on the track\"\n\n> \"black dog is running through the water\"\n\n## Tech\n\nPython, Keras / TensorFlow, NumPy, Pillow, tqdm and Jupyter.\n\n## Result\n\n**1st place** at the KL University Hyderabad Project Expo.\n",
+      "order": 11,
+      "status": "archived",
+      "category": [
+        "Academic",
+        "ML/CV"
+      ],
+      "tags": [
+        "Python",
+        "Keras",
+        "TensorFlow",
+        "NumPy",
+        "Pillow",
+        "Jupyter"
+      ],
+      "featured": false,
+      "published": true,
+      "award": "1st place, KL University Hyderabad Project Expo",
+      "role": null,
+      "team_size": 3,
+      "repo_url": null,
+      "demo_url": null,
+      "cover_path": "/images/projects/i-mach/architecture.svg",
+      "gallery_paths": [],
+      "metrics": [
+        {
+          "label": "place at the KL University Hyderabad Project Expo",
+          "value": "1st"
+        },
+        {
+          "label": "vocabulary tokens",
+          "value": "7,577"
+        },
+        {
+          "label": "Flickr8k images",
+          "value": "8,092"
+        }
+      ],
+      "created_at": "2026-12-17T06:34:09.96188+00:00",
+      "updated_at": "2026-12-17T06:34:09.96188+00:00"
+    }
+  ]
 }
