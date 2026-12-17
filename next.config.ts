@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
 
+// Admin-uploaded images are served from Supabase Storage.
+const supabaseHost = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
+      : null;
+  } catch {
+    return null;
+  }
+})();
+
 const nextConfig: NextConfig = {
   // Cache Components: pages are static shells; data uses 'use cache' +
   // cacheLife/cacheTag (our ISR). See CLAUDE.md → "Never-down design".
@@ -8,6 +19,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    remotePatterns: supabaseHost
+      ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
+      : [],
   },
   turbopack: {
     rules: {
