@@ -76,7 +76,9 @@ test.describe("reduced motion", () => {
     expect(webgl).toBe(false);
     // Impact numbers are already final, section titles already visible
     // (the visible digits are the absolutely-positioned span; it must read the final value)
-    await expect(page.locator("span.absolute.inset-0", { hasText: /^45K\+$/ }).first()).toBeVisible();
+    await expect(
+      page.locator("span.absolute.inset-0", { hasText: /^45K\+$/ }).first(),
+    ).toBeVisible();
     await expect(page.getByRole("heading", { name: /Experience/i }).first()).toBeVisible();
     // No custom cursor ring
     await expect(page.locator("[data-cursor-ring]")).toHaveCount(0);
@@ -89,11 +91,18 @@ test.describe("full motion (desktop)", () => {
   test("smooth scroll and the 3D hero load after first paint", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveClass(/lenis/);
-    // Headless Chromium may lack WebGL; then the 2D/poster fallback is fine.
-    const hasWebGL = await page.evaluate(
-      () => !!document.createElement("canvas").getContext("webgl2"),
-    );
-    if (hasWebGL) {
+    // Same rule as the site (hooks/use-motion-profile.ts, hero-visual.tsx):
+    // 3D only with WebGL on a machine that isn't low-power (>4 cores, >4 GB).
+    // CI runners have 4 cores, so they correctly get the 2D canvas instead.
+    const expects3d = await page.evaluate(() => {
+      const n = navigator as Navigator & { deviceMemory?: number };
+      const c = document.createElement("canvas");
+      const webgl = !!(c.getContext("webgl2") || c.getContext("webgl"));
+      return webgl && (n.hardwareConcurrency ?? 8) > 4 && (n.deviceMemory ?? 8) > 4;
+    });
+    if (!expects3d) {
+      await expect(page.locator("canvas").first()).toBeAttached({ timeout: 20_000 });
+    } else {
       await expect
         .poll(
           () =>
